@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import FeaturedServices from "./FeaturedServices";
-import ServiceCardSkeleton from "@/components/services/ServiceCardSkeleton";
+import ServiceGridSkeleton from "@/components/services/ServiceGridSkeleton";
 
 export default function FeaturedSection() {
   return (
@@ -24,15 +24,7 @@ export default function FeaturedSection() {
         </Link>
       </div>
 
-      <Suspense
-        fallback={
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3, 4, 5, 6].map((item) => (
-              <ServiceCardSkeleton key={item} />
-            ))}
-          </div>
-        }
-      >
+        <Suspense fallback={<ServiceGridSkeleton />}>
         <FeaturedServices />
       </Suspense>
     </section>
