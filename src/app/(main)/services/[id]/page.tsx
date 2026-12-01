@@ -19,6 +19,10 @@ export default async function ServiceDetailsPage({ params }: Props) {
   if (!session) {
     redirect(`/sign-in?redirect=/services/${id}`);
   }
+  
+  if (session.user.isBlocked) {
+    redirect("/blocked");
+  }
 
   const token = createToken({ id: session.user.id, email: session.user.email });
 

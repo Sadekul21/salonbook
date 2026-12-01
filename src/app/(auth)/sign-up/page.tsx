@@ -55,7 +55,7 @@ export default function SignUpPage() {
     }
 
     toast.success(`Welcome to SalonBook, ${name.split(" ")[0]}!`);
-    router.push("/");
+        router.push("/dashboard/customer");
   };
 
   return (
