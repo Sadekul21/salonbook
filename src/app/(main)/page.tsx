@@ -1,5 +1,6 @@
 import Hero from "@/components/home/Hero";
 import CategoryBar from "@/components/home/CategoryBar";
+import FeaturedSection from "@/components/home/FeaturedSection";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import BarberTeam from "@/components/home/BarberTeam";
 import HowItWorks from "@/components/home/HowItWorks";
@@ -12,6 +13,7 @@ export default function HomePage() {
     <>
       <Hero />
       <CategoryBar />
+      <FeaturedSection />
       <WhyChooseUs />
       <BarberTeam />
       <HowItWorks />
