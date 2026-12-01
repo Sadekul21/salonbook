@@ -41,7 +41,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`border-b-2 py-1 text-base whitespace-nowrap [word-spacing:0.25em] transition-colors ${
+              className={`border-b-2 py-1 text-base whitespace-nowrap [word-spacing:0.08em] transition-colors ${
                 isActive(link.href)
                   ? "border-lime font-semibold text-inverse"
                   : "border-transparent font-medium text-inverse-muted hover:text-inverse"
@@ -91,7 +91,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`border-b border-ink-3 py-4 font-heading text-lg font-bold [word-spacing:0.2em] ${
+                className={`border-b border-ink-3 py-4 font-heading text-lg font-bold [word-spacing:0.08em] ${
                   isActive(link.href) ? "text-inverse" : "text-inverse-muted"
                 }`}
               >
