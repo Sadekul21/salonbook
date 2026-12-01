@@ -11,8 +11,18 @@ const highlights = [
 
 export default function Hero() {
   return (
-    <section className="bg-ink">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-12 px-5 py-14 md:px-8 lg:flex-row lg:gap-14 lg:py-20">
+    <section className="relative overflow-hidden bg-ink">
+      <Image
+        src="/images/gallery/styling-floor.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover"
+        priority
+      />
+      <div className="absolute inset-0 bg-ink/85" />
+
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-12 px-5 py-14 md:px-8 lg:flex-row lg:gap-14 lg:py-20">
         <div className="flex flex-1 flex-col gap-6">
           <p className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-lime">
             <span className="h-0.5 w-6 bg-royal" />
