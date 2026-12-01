@@ -1,7 +1,5 @@
 import Image from "next/image";
 
-// Temporary page to check the setup.
-// The real home page will replace this in Part 3.
 export default function Home() {
   const colors = [
     { name: "Ink", className: "bg-ink" },
@@ -12,7 +10,7 @@ export default function Home() {
   ];
 
   return (
-    <main className="flex flex-1 items-center justify-center bg-ink px-6 py-20">
+    <section className="flex flex-1 items-center justify-center bg-ink px-6 py-20">
       <div className="flex w-full max-w-xl flex-col items-center gap-6 text-center">
         <Image
           src="/images/logo.png"
@@ -36,6 +34,6 @@ export default function Home() {
           ))}
         </div>
       </div>
-    </main>
+    </section>
   );
 }
