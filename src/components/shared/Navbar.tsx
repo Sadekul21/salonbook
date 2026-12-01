@@ -36,15 +36,15 @@ export default function Navbar() {
         </Link>
 
         {/* desktop links */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-10 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`border-b-2 py-1 text-[15px] transition-colors ${
+              className={`border-b-2 py-1 text-base whitespace-nowrap [word-spacing:0.25em] transition-colors ${
                 isActive(link.href)
                   ? "border-lime font-semibold text-inverse"
-                  : "border-transparent text-inverse-muted hover:text-inverse"
+                  : "border-transparent font-medium text-inverse-muted hover:text-inverse"
               }`}
             >
               {link.label}
@@ -91,7 +91,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`border-b border-ink-3 py-4 font-heading text-lg font-bold ${
+                className={`border-b border-ink-3 py-4 font-heading text-lg font-bold [word-spacing:0.2em] ${
                   isActive(link.href) ? "text-inverse" : "text-inverse-muted"
                 }`}
               >
