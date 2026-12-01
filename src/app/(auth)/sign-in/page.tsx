@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { CircleAlert } from "lucide-react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
+import { getRedirectPath } from "@/lib/redirect";
 import GoogleButton from "@/components/auth/GoogleButton";
 import PasswordInput from "@/components/auth/PasswordInput";
 
@@ -33,7 +34,7 @@ export default function SignInPage() {
     }
 
     toast.success(`Welcome back, ${data.user.name.split(" ")[0]}!`);
-    router.push("/");
+    router.push(getRedirectPath());
   };
 
   return (

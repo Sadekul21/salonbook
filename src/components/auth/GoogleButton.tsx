@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
+import { getRedirectPath } from "@/lib/redirect";
 
 export default function GoogleButton() {
   const [loading, setLoading] = useState(false);
@@ -12,7 +13,7 @@ export default function GoogleButton() {
     setLoading(true);
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
+     callbackURL: getRedirectPath(),
     });
 
     if (error) {
