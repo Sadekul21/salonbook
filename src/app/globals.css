@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* SalonBook brand colours — taken from the approved design */
+:root {
+  --ink: #0b0f14;
+  --ink-2: #121821;
+  --ink-3: #232b37;
+  --navy: #0b1a5c;
+  --navy-2: #14266f;
+  --royal: #2f5bff;
+  --royal-hover: #1f47e6;
+  --royal-active: #1736b8;
+  --lime: #d4f53c;
+  --coral: #ff6347;
+  --coral-hover: #e8492d;
+
+  --page: #f5f7fb;
+  --page-alt: #ecf0f7;
+  --dash: #f3f5f9;
+  --surface: #ffffff;
+
+  --text: #0b0f14;
+  --text-body: #2d3440;
+  --text-muted: #5a6372;
+  --text-disabled: #9aa3b0;
+  --text-inverse: #ffffff;
+  --text-inverse-muted: #aeb7c4;
+  --accent-text: #2447d6;
+
+  --border: #dde3ec;
+  --border-subtle: #ebeff5;
+  --border-strong: #a7b1c1;
+  --input-border: #7a8597;
+
+  --success: #12784a;
+  --warning: #8a5a00;
+  --error: #b42318;
+  --error-soft: #fdecec;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-royal: var(--royal);
+  --color-royal-hover: var(--royal-hover);
+  --color-royal-active: var(--royal-active);
+  --color-lime: var(--lime);
+  --color-coral: var(--coral);
+  --color-coral-hover: var(--coral-hover);
+
+  --color-page: var(--page);
+  --color-page-alt: var(--page-alt);
+  --color-dash: var(--dash);
+  --color-surface: var(--surface);
+
+  --color-heading: var(--text);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-disabled: var(--text-disabled);
+  --color-inverse: var(--text-inverse);
+  --color-inverse-muted: var(--text-inverse-muted);
+  --color-accent-text: var(--accent-text);
+
+  --color-line: var(--border);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-input: var(--input-border);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-manrope);
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
