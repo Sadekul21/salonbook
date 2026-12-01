@@ -19,6 +19,7 @@ export default function MyAppointmentsPage() {
   const [toCancel, setToCancel] = useState<Appointment | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [payingId, setPayingId] = useState("");
 
   useEffect(() => {
     authFetch("/appointments/my")
@@ -46,6 +47,23 @@ export default function MyAppointmentsPage() {
     toast.success("Appointment cancelled");
     setToCancel(null);
     setRefreshKey(refreshKey + 1);
+  };
+
+  const handlePay = async (appointment: Appointment) => {
+    setPayingId(appointment._id);
+    const res = await authFetch("/payments/create-checkout-session", {
+      method: "POST",
+      body: JSON.stringify({ appointmentId: appointment._id }),
+    });
+    const data = await res.json();
+
+    if (!res.ok || !data.url) {
+      toast.error(data.message || "Could not start the payment");
+      setPayingId("");
+      return;
+    }
+
+    window.location.assign(data.url);
   };
 
   return (
@@ -136,6 +154,16 @@ export default function MyAppointmentsPage() {
                           Cancel
                         </button>
                       )}
+                      {item.status === "confirmed" && item.paymentStatus === "unpaid" && (
+                        <button
+                          type="button"
+                          onClick={() => handlePay(item)}
+                          disabled={payingId === item._id}
+                          className="rounded-md bg-royal px-3 py-1.5 text-xs font-semibold text-inverse hover:bg-royal-hover disabled:opacity-60"
+                        >
+                          {payingId === item._id ? "Opening…" : "Pay Now"}
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -180,6 +208,16 @@ export default function MyAppointmentsPage() {
                         className="rounded-md border border-error px-3 py-1.5 text-xs font-semibold text-error"
                       >
                         Cancel
+                      </button>
+                    )}
+                    {item.status === "confirmed" && item.paymentStatus === "unpaid" && (
+                      <button
+                        type="button"
+                        onClick={() => handlePay(item)}
+                        disabled={payingId === item._id}
+                        className="rounded-md bg-royal px-3 py-1.5 text-xs font-semibold text-inverse disabled:opacity-60"
+                      >
+                        {payingId === item._id ? "Opening…" : "Pay Now"}
                       </button>
                     )}
                   </div>
