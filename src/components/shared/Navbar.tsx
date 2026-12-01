@@ -3,21 +3,40 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
-
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Browse Services", href: "/services" },
-];
+import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
+import { getDashboardLink } from "@/lib/dashboard";
+import ProfileMenu from "./ProfileMenu";
+import UserAvatar from "./UserAvatar";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+
+  const navLinks = [
+    { label: "Home", href: "/" },
+    { label: "Browse Services", href: "/services" },
+  ];
+  if (user) {
+    navLinks.push({ label: "Dashboard", href: getDashboardLink(user.role) });
+  }
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
+  };
+
+  const handleMobileLogout = async () => {
+    await authClient.signOut();
+    setMenuOpen(false);
+    toast.success("You have been logged out");
+    router.push("/");
+    router.refresh();
   };
 
   return (
@@ -53,21 +72,37 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Link href="/sign-in" className="px-2 text-[15px] font-medium text-inverse hover:text-lime">
-            Sign In
-          </Link>
-          <Link
-            href="/sign-up"
-            className="rounded-md border border-inverse-muted px-4 py-2 text-sm font-semibold text-inverse hover:border-inverse"
-          >
-            Sign Up
-          </Link>
-          <Link
-            href="/services"
-            className="rounded-md bg-royal px-4 py-2 text-sm font-semibold text-inverse hover:bg-royal-hover"
-          >
-            Book Appointment
-          </Link>
+          {isPending ? (
+            <span className="h-9 w-24 animate-pulse rounded-md bg-ink-2" />
+          ) : user ? (
+            <>
+              <Link
+                href="/services"
+                className="rounded-md bg-royal px-4 py-2 text-sm font-semibold text-inverse hover:bg-royal-hover"
+              >
+                Book Appointment
+              </Link>
+              <ProfileMenu name={user.name} email={user.email} image={user.image} role={user.role} />
+            </>
+          ) : (
+            <>
+              <Link href="/sign-in" className="px-2 text-[15px] font-medium text-inverse hover:text-lime">
+                Sign In
+              </Link>
+              <Link
+                href="/sign-up"
+                className="rounded-md border border-inverse-muted px-4 py-2 text-sm font-semibold text-inverse hover:border-inverse"
+              >
+                Sign Up
+              </Link>
+              <Link
+                href="/services"
+                className="rounded-md bg-royal px-4 py-2 text-sm font-semibold text-inverse hover:bg-royal-hover"
+              >
+                Book Appointment
+              </Link>
+            </>
+          )}
         </div>
 
         {/* mobile menu button */}
@@ -85,6 +120,16 @@ export default function Navbar() {
       {/* mobile menu */}
       {menuOpen && (
         <div className="border-t border-ink-3 bg-ink px-5 pb-6 md:hidden">
+          {user && (
+            <div className="flex items-center gap-3 border-b border-ink-3 py-4">
+              <UserAvatar name={user.name} image={user.image} size={44} />
+              <div className="min-w-0">
+                <p className="truncate font-semibold text-inverse">{user.name}</p>
+                <p className="truncate text-sm text-inverse-muted">{user.email}</p>
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-col">
             {navLinks.map((link) => (
               <Link
@@ -98,13 +143,15 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/sign-in"
-              onClick={() => setMenuOpen(false)}
-              className="border-b border-ink-3 py-4 font-heading text-lg font-bold text-inverse-muted"
-            >
-              Sign In
-            </Link>
+            {!user && (
+              <Link
+                href="/sign-in"
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-ink-3 py-4 font-heading text-lg font-bold text-inverse-muted"
+              >
+                Sign In
+              </Link>
+            )}
           </div>
 
           <div className="mt-5 flex flex-col gap-3">
@@ -115,13 +162,23 @@ export default function Navbar() {
             >
               Book Appointment
             </Link>
-            <Link
-              href="/sign-up"
-              onClick={() => setMenuOpen(false)}
-              className="rounded-md border border-inverse-muted py-3 text-center font-semibold text-inverse"
-            >
-              Sign Up
-            </Link>
+            {user ? (
+              <button
+                type="button"
+                onClick={handleMobileLogout}
+                className="rounded-md border border-coral py-3 text-center font-semibold text-coral"
+              >
+                Logout
+              </button>
+            ) : (
+              <Link
+                href="/sign-up"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-md border border-inverse-muted py-3 text-center font-semibold text-inverse"
+              >
+                Sign Up
+              </Link>
+            )}
           </div>
         </div>
       )}
