@@ -231,7 +231,7 @@ export default function ServiceForm({ service }: { service?: Service }) {
         </button>
         <Link
           href="/dashboard/admin/services"
-          className="h-12 rounded-md border border-line-strong text-center leading-[3rem] font-semibold text-heading hover:border-heading"
+          className="h-12 rounded-md border border-line-strong text-center leading-12 font-semibold text-heading hover:border-heading"
         >
           Cancel
         </Link>

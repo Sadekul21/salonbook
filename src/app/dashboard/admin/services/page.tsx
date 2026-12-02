@@ -110,7 +110,7 @@ export default function ManageServicesPage() {
         </p>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-line bg-surface">
-          <table className="w-full min-w-[820px] text-left text-sm">
+          <table className="w-full min-w-205 text-left text-sm">
             <thead className="bg-page text-xs tracking-wide text-muted uppercase">
               <tr>
                 <th className="px-5 py-3 font-semibold">Service</th>
