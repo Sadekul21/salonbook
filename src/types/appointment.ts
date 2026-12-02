@@ -16,3 +16,10 @@ export type Appointment = {
   paymentStatus: PaymentStatus;
   createdAt: string;
 };
+
+export type AdminAppointment = Appointment & {
+  customerName: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  customerImage?: string | null;
+};
