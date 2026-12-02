@@ -2,9 +2,14 @@ import { betterAuth } from "better-auth";
 import { createAuthMiddleware, APIError } from "better-auth/api";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
+import { attachDatabasePool } from "@vercel/functions";
 import { getPasswordError } from "./password";
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
+const client = new MongoClient(process.env.MONGODB_URI as string, {
+  appName: "salonbook-client",
+  maxIdleTimeMS: 5000,
+});
+attachDatabasePool(client);
 const db = client.db(process.env.DB_NAME || "salonbook");
 
 export const auth = betterAuth({
