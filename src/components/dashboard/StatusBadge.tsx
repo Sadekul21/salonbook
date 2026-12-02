@@ -3,6 +3,7 @@ const styles: Record<string, string> = {
   confirmed: "bg-royal/10 text-accent-text",
   cancelled: "bg-error-soft text-error",
   paid: "bg-success/15 text-success",
+   failed: "bg-error-soft text-error",
   unpaid: "bg-page-alt text-muted",
   active: "bg-success/15 text-success",
   inactive: "bg-page-alt text-muted",
