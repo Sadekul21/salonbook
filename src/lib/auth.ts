@@ -10,6 +10,12 @@ const client = new MongoClient(process.env.MONGODB_URI as string, {
   maxIdleTimeMS: 5000,
 });
 attachDatabasePool(client);
+
+
+// connect first so a Vercel function never freezes halfway through connecting
+if (process.env.NEXT_PHASE !== "phase-production-build") {
+  await client.connect();
+}
 const db = client.db(process.env.DB_NAME || "salonbook");
 
 export const auth = betterAuth({
