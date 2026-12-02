@@ -55,7 +55,7 @@ export default function Navbar() {
         </Link>
 
         {/* desktop links */}
-        <div className="hidden items-center gap-10 md:flex">
+        <div className="hidden items-center gap-10 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -71,7 +71,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {isPending ? (
             <span className="h-9 w-24 animate-pulse rounded-md bg-ink-2" />
           ) : user ? (
@@ -111,7 +111,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="flex h-11 w-11 items-center justify-center rounded-md border border-ink-3 text-inverse md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-md border border-ink-3 text-inverse lg:hidden"
         >
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -119,7 +119,7 @@ export default function Navbar() {
 
       {/* mobile menu */}
       {menuOpen && (
-        <div className="border-t border-ink-3 bg-ink px-5 pb-6 md:hidden">
+        <div className="border-t border-ink-3 bg-ink px-5 pb-6 lg:hidden">
           {user && (
             <div className="flex items-center gap-3 border-b border-ink-3 py-4">
               <UserAvatar name={user.name} image={user.image} size={44} />
